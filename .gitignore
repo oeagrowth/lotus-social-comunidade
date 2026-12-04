@@ -1,0 +1,5 @@
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/
+respostas.local.json

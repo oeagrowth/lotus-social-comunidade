@@ -1,0 +1,13 @@
+{
+  "_comentario": "POST https://<ref>.supabase.co/functions/v1/lotus-webhook com o header x-lotus-key: <sua chave>. Envie canva_url OU media_urls. publication_type: imagem, carrossel, reel, story_imagem ou story_video.",
+  "account_key": "minhamarca",
+  "source_ref": "id-da-tarefa-na-sua-ferramenta",
+  "publication_type": "imagem",
+  "scheduled_at": "2027-01-15T12:00:00-03:00",
+  "caption": "Legenda do post #hashtag",
+  "canva_url": null,
+  "canva_pages": null,
+  "media_urls": ["https://exemplo.com/imagem1.jpg"],
+  "youtube_title": null,
+  "collaborators": []
+}
