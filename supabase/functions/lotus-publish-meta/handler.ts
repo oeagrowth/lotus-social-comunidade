@@ -224,10 +224,20 @@ async function publishInstagram(ctx: Ctx, post: LoadedPost, igUserId: string): P
       await poll(containerId);
       break;
     }
-    case "reel": {
+    case "reel":
+    case "reel_teste": {
       const first = requireAsset(assets);
       containerId = await startVideoContainer(ctx, post, igUserId, (meta) =>
-        create(igReelParams(first.asset_url, caption, collaboratorsOf(post), s.media_snapshot?.reel_cover_url ?? null), meta),
+        create(
+          igReelParams(
+            first.asset_url,
+            caption,
+            collaboratorsOf(post),
+            s.media_snapshot?.reel_cover_url ?? null,
+            s.publication_type === "reel_teste",
+          ),
+          meta,
+        ),
       );
       break;
     }

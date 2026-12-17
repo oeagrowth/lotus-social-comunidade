@@ -45,7 +45,7 @@ export interface ChannelPlan {
   videoContainer: boolean;
 }
 
-const VIDEO_CONTAINER_TYPES: readonly string[] = ["reel", "story_video"];
+const VIDEO_CONTAINER_TYPES: readonly string[] = ["reel", "reel_teste", "story_video"];
 
 export interface TaskPlan {
   taskId: number;

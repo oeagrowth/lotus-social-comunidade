@@ -108,7 +108,7 @@ export interface SchedulerDoc {
   version: number;
   project_id: number;
   account_key: string;
-  publication_type: "imagem" | "carrossel" | "reel" | "story_imagem" | "story_video";
+  publication_type: "imagem" | "carrossel" | "reel" | "reel_teste" | "story_imagem" | "story_video";
   publish_youtube_shorts?: boolean;
   youtube_title?: string | null;
   required_channels: string[];

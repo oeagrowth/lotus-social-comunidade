@@ -13,7 +13,7 @@ export interface WebhookDeps {
   fetch: typeof fetch;
 }
 
-const TYPES = ["imagem", "carrossel", "reel", "story_imagem", "story_video"];
+const TYPES = ["imagem", "carrossel", "reel", "reel_teste", "story_imagem", "story_video"];
 const TIMEOUT_MS = 10_000;
 
 function json(status: number, body: unknown): Response {

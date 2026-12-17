@@ -232,8 +232,11 @@ export function igReelParams(
   caption: string,
   collaborators: string[],
   coverUrl: string | null,
+  trial = false,
 ): Record<string, string> {
-  const params: Record<string, string> = { media_type: "REELS", video_url: videoUrl, caption, share_to_feed: "true" };
+  const params: Record<string, string> = { media_type: "REELS", video_url: videoUrl, caption };
+  if (trial) params.trial_params = JSON.stringify({ graduation_strategy: "MANUAL" });
+  else params.share_to_feed = "true";
   if (collaborators.length) params.collaborators = JSON.stringify(collaborators);
   if (coverUrl) params.cover_url = coverUrl;
   return params;
