@@ -101,7 +101,7 @@ interface IntakeState {
   taskId: number | null;
 }
 
-const VIDEO_TYPES: readonly string[] = ["reel", "story_video"];
+const VIDEO_TYPES: readonly string[] = ["reel", "reel_teste", "story_video"];
 const DEFAULT_RESUME_LIMIT = 5;
 const LEASE_SECONDS = 120;
 const RETRY_SECONDS = 60;

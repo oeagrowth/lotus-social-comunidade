@@ -48,7 +48,7 @@ Pergunte (opções fechadas):
   | projeto (`account_key` ou algo que mapeie para ele) | sim | `projeto` |
   | legenda | sim | `legenda` |
   | data e hora de publicação | sim | `data_publicacao` |
-  | tipo (imagem, carrossel, reel, story_imagem, story_video) | sim | `tipo` |
+  | tipo (imagem, carrossel, reel, reel_teste, story_imagem, story_video) | sim | `tipo` |
   | link do Canva | se usar Canva | `canva_url` |
   | páginas do Canva | se usar Canva | `paginas` |
   | URLs das imagens/vídeo | se não usar Canva | `midias` |

@@ -35,6 +35,21 @@ ferramenta externa ──webhook─────┘          │
   Em ambos os casos o Lotus copia a mídia para o bucket `lotus-social-snapshots`.
 - **Credenciais**: ficam no Vault do Supabase, nunca no código.
 
+### Reel de teste
+
+Na tabela de origem, selecione **Reel de teste** com o valor `reel_teste`.
+Se você cadastra posts pelo webhook, envie `"publication_type": "reel_teste"`.
+Use um vídeo do Canva ou uma URL HTTPS de vídeo e deixe o título do YouTube vazio.
+
+O Lotus envia o vídeo somente ao Instagram como Reel de teste em modo manual.
+Para compartilhá-lo com seguidores depois do teste, use o aplicativo do Instagram.
+A conta precisa ter acesso ao recurso na Meta. Se a Meta recusar o teste, o Lotus
+registra a falha sem fazer uma nova tentativa como Reel comum.
+
+Em instalações existentes, aplique a migração `20260101000300_lotus_reel_de_teste.sql`
+e atualize as funções `lotus-webhook`, `lotus-social-intake`, `lotus-dispatcher` e
+`lotus-publish-meta` antes de usar o novo tipo.
+
 ## Para quem desenvolve
 
 ```bash

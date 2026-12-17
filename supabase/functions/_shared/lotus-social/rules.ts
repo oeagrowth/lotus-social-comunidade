@@ -26,6 +26,7 @@ export class ScheduleBlockedError extends Error {
 export type PublicationType =
   | "imagem"
   | "reel"
+  | "reel_teste"
   | "carrossel"
   | "story_imagem"
   | "story_video";
@@ -113,6 +114,8 @@ const TYPE_ALIASES: Readonly<Record<string, PublicationType>> = {
   image: "imagem",
   foto: "imagem",
   reel: "reel",
+  "reel de teste": "reel_teste",
+  reel_teste: "reel_teste",
   reels: "reel",
   video: "reel",
   carrossel: "carrossel",
@@ -224,9 +227,10 @@ export function normalizeLotusPost(row: LotusPostRow, now: Date = new Date()): N
 
   const publicationType = TYPE_ALIASES[normalizeFieldName(row.publication_type)];
   if (!publicationType) {
-    throw new LotusValidationError("Tipo de publicação deve ser imagem, carrossel, reel, story_imagem ou story_video.");
+    throw new LotusValidationError("Tipo de publicação deve ser imagem, carrossel, reel, reel_teste, story_imagem ou story_video.");
   }
   const isStory = STORY_TYPES.includes(publicationType);
+  const isTrialReel = publicationType === "reel_teste";
 
   const caption = (row.caption ?? "").trim();
   if (!isStory && !caption) throw new LotusValidationError("O post precisa de legenda.");
@@ -237,6 +241,9 @@ export function normalizeLotusPost(row: LotusPostRow, now: Date = new Date()): N
   }
 
   const youtubeTitle = row.youtube_title ? row.youtube_title.replace(/\s+/g, " ").trim() || null : null;
+  if (isTrialReel && youtubeTitle) {
+    throw new LotusValidationError("Reel de teste é exclusivo do Instagram. Remova o título do YouTube Shorts.");
+  }
   const publishYoutubeShorts = youtubeTitle !== null && publicationType === "reel" && route.youtubeShorts;
   if (youtubeTitle && youtubeTitle.length > SOCIAL_CONFIG.youtubeTitleMaxLength) {
     throw new LotusValidationError(
@@ -281,7 +288,7 @@ export function normalizeLotusPost(row: LotusPostRow, now: Date = new Date()): N
 
   let reelCoverPage: number | null = null;
   if (row.reel_cover_page !== null && row.reel_cover_page !== undefined) {
-    if (publicationType !== "reel" || !canvaUrl) {
+    if ((publicationType !== "reel" && !isTrialReel) || !canvaUrl) {
       throw new LotusValidationError("Capa do Reel só vale para Reel feito no Canva.");
     }
     if (!route.reelCover) throw new LotusValidationError(route.accountLabel + " não aceita capa personalizada de Reel.");
@@ -313,7 +320,10 @@ export function normalizeLotusPost(row: LotusPostRow, now: Date = new Date()): N
   if (isStory && !route.feedChannels.includes("instagram")) {
     throw new LotusValidationError("Stories só vão para o Instagram, e " + route.accountLabel + " não tem Instagram ativo.");
   }
-  const requiredChannels: ChannelKey[] = isStory ? ["instagram"] : [...route.feedChannels];
+  if (isTrialReel && !route.feedChannels.includes("instagram")) {
+    throw new LotusValidationError(route.accountLabel + " não tem Instagram ativo para publicar Reel de teste.");
+  }
+  const requiredChannels: ChannelKey[] = isStory || isTrialReel ? ["instagram"] : [...route.feedChannels];
   if (publishYoutubeShorts) requiredChannels.push("youtube");
   if (requiredChannels.length === 0) throw new LotusValidationError(route.accountLabel + " não tem nenhuma rede ativa.");
 

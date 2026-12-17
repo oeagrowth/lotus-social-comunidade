@@ -65,6 +65,18 @@ Deno.test("Reel com título vira YouTube Shorts só se a conta permitir", () => 
   assertEquals(normalizeLotusPost(row({ account_key: "simples", youtube_title: "Meu short" }), NOW).requiredChannels, ["instagram"]);
 });
 
+Deno.test("Reel de teste usa a capa do Canva e agenda só o Instagram", () => {
+  const post = normalizeLotusPost(row({ publication_type: "reel_teste", reel_cover_page: 2 }), NOW);
+  assertEquals(post.publicationType, "reel_teste");
+  assertEquals(post.requiredChannels, ["instagram"]);
+  assertEquals(post.reelCoverPage, 2);
+  assertThrows(
+    () => normalizeLotusPost(row({ publication_type: "reel_teste", youtube_title: "Short" }), NOW),
+    LotusValidationError,
+    "exclusivo do Instagram",
+  );
+});
+
 Deno.test("sem Canva: aceita URLs https e exige quantidade certa", () => {
   const p = normalizeLotusPost(row({ publication_type: "imagem", canva_url: null, media_urls: ["https://x.test/a.jpg"] }), NOW);
   assertEquals(p.mediaUrls, ["https://x.test/a.jpg"]);

@@ -21,7 +21,7 @@ const FAR = "2027-06-01T00:00:00Z"; // longe do limite de renovação
 const NEAR = "2026-11-29T00:00:00Z"; // dentro de 10 dias: renova o Instagram
 
 interface Scenario {
-  publicationType?: "imagem" | "carrossel" | "reel" | "story_imagem" | "story_video";
+  publicationType?: "imagem" | "carrossel" | "reel" | "reel_teste" | "story_imagem" | "story_video";
   assetCount?: number;
   channel?: "instagram" | "facebook";
   requiredChannels?: string[];
@@ -652,6 +652,19 @@ function videoContainer(status: (n: number) => Record<string, unknown>) {
   };
 }
 const pollsOf = (calls: RecordedCall[]) => calls.filter((c) => c.method === "GET" && c.url.includes(`/${VIDEO_CONTAINER}?`));
+
+Deno.test("Reel de teste cria o container com compartilhamento manual", async () => {
+  const s = scenario({
+    publicationType: "reel_teste",
+    override: videoContainer(() => ({ status_code: "FINISHED" })),
+  });
+  const res = await s.handle(s.body("instagram"));
+  assertEquals((await res.json()).ok, true);
+  const create = s.calls.find((c) => c.method === "POST" && c.url.endsWith(`/${IG}/media`));
+  const params = new URLSearchParams(create?.body ?? "");
+  assertEquals(params.get("trial_params"), '{"graduation_strategy":"MANUAL"}');
+  assertEquals(params.has("share_to_feed"), false);
+});
 
 Deno.test("Reel IG: mais de 20 consultas numa rodada (45 tentativas) e publica", async () => {
   const stub = videoContainer((n) => ({ status_code: n >= 25 ? "FINISHED" : "IN_PROGRESS" }));
